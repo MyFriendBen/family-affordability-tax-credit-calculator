@@ -1,0 +1,77 @@
+name: AWS Deploy
+
+# Checks, builds and deploys the calculator to one AWS environment (an ECS service).
+# Called by aws-deploy-staging.yml and aws-deploy-production.yml, which only decide when.
+#
+# This is separate from the Heroku apps (baby-ben, baby-ben-staging), which are still
+# deployed by hand and are not affected.
+#
+# The deploy logic is in MyFriendBen/gh-actions (the same scripts the infra repo runs
+# by hand). The AWS side (roles, variables, the GitHub environment) and the build-time
+# settings below are set up from the infra repo: see its README, "GitHub Application
+# Deploy Integration".
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: GitHub environment to deploy to (aws-staging or aws-production).
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to AWS (${{ inputs.environment }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ${{ inputs.environment }}
+    # One deploy per environment at a time; a newer one waits for the running one.
+    concurrency:
+      group: aws-deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    permissions:
+      id-token: write # to request the OIDC token the AWS role trusts
+      contents: read
+
+    # SvelteKit compiles these in at build time ($env/static/*), so they are needed
+    # by the image build, not by the running task, and each environment gets its own
+    # image. HUB_SPOT_API_KEY is used server-side only and ends up inside the image,
+    # which is kept in a private registry.
+    env:
+      PUBLIC_MFB_DOMAIN: ${{ vars.PUBLIC_MFB_DOMAIN }}
+      PUBLIC_MFB_FRONTEND_DOMAIN: ${{ vars.PUBLIC_MFB_FRONTEND_DOMAIN }}
+      PUBLIC_MFB_API_KEY: ${{ secrets.PUBLIC_MFB_API_KEY }}
+      HUB_SPOT_API_KEY: ${{ secrets.HUB_SPOT_API_KEY }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Require the build-time settings
+        run: |
+          missing=()
+          for name in PUBLIC_MFB_DOMAIN PUBLIC_MFB_FRONTEND_DOMAIN PUBLIC_MFB_API_KEY HUB_SPOT_API_KEY; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::Not set on the ${{ inputs.environment }} environment: ${missing[*]}. See the infra README, 'Build-time settings and secrets'."
+            exit 1
+          fi
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # The buildpack runs `npm ci` and `npm run build`; the service runs `npm start`.
+      - name: Build and roll out
+        uses: MyFriendBen/gh-actions/aws-ecs-deploy@main
+        with:
+          deploy-config: ${{ vars.AWS_DEPLOY_CONFIG }}
+          image-repository: family-tax-credit-calculator
+          build-env-vars: PUBLIC_MFB_DOMAIN PUBLIC_MFB_FRONTEND_DOMAIN PUBLIC_MFB_API_KEY HUB_SPOT_API_KEY
