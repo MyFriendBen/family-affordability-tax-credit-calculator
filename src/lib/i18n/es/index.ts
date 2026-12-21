@@ -26,7 +26,7 @@ const es = {
 					LABEL: 'Número de niños'
 				},
 				SEVENTEEN_TO_18: {
-					QUESTION: '¿Cuántos hijos de 17 o 18 años tenía al finalizar el 2026?',
+					QUESTION: '¿Cuántos hijos de 17 o 18 años tenías al finalizar el 2026?',
 					LABEL: 'Número de niños'
 				},
 				ERROR: 'El tamaño máximo del hogar es 8'
