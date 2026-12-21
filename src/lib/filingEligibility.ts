@@ -18,8 +18,7 @@ export type QuizAnswers = {
 	};
 	caresForOtherChildren: boolean;
 	received1099: boolean;
-	taxIdType: 'ssn' | 'itin';
-	filingYear: '2025_only' | 'multiple_years';
+	filingYear: '2026_only' | 'multiple_years';
 	needsNonEnglishSpanishHelp: boolean;
 };
 
@@ -78,9 +77,6 @@ function countQualifyingFactors(answers: QuizAnswers): number {
 
 	// Received 1099 (gig workers, FFN providers)
 	if (answers.received1099) count++;
-
-	// Filing with ITIN
-	if (answers.taxIdType === 'itin') count++;
 
 	// Filing for multiple years
 	if (answers.filingYear === 'multiple_years') count++;
@@ -152,8 +148,7 @@ export function createDefaultAnswers(): QuizAnswers {
 		},
 		caresForOtherChildren: false,
 		received1099: false,
-		taxIdType: 'ssn',
-		filingYear: '2025_only',
+		filingYear: '2026_only',
 		needsNonEnglishSpanishHelp: false
 	};
 }

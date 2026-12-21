@@ -183,6 +183,20 @@ export function getFileInPersonLink(whiteLabel: string): string {
 }
 
 /**
+ * IRS free tax help site locator
+ */
+export function getIrsSiteLocatorLink(): string {
+	return 'https://freetaxassistance.for.irs.gov/s/sitelocator';
+}
+
+/**
+ * Get Your Refund - online filing with remote help (Get Ahead Colorado tracking link)
+ */
+export function getRemoteHelpLink(): string {
+	return 'https://getyourrefund.org/GAC';
+}
+
+/**
  * Get Your Refund - online filing with VITA volunteer support
  */
 export function getOnlineWithSupportLink(): string {
@@ -197,7 +211,7 @@ export function getDiyFilingLink(): string {
 }
 
 /**
- * FreeTaxUSA - $16-$61 filing option
+ * FreeTaxUSA - $25 filing option
  */
 export function getFreeTaxUsaLink(): string {
 	return 'https://www.freetaxusa.com/';

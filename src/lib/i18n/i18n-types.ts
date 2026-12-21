@@ -22,9 +22,13 @@ type RootTranslation = {
 		 */
 		TITLE: string
 		/**
-		 * F​a​m​i​l​i​e​s​ ​w​i​t​h​ ​c​h​i​l​d​r​e​n​ ​i​n​ ​C​o​l​o​r​a​d​o​ ​n​o​w​ ​h​a​v​e​ ​a​c​c​e​s​s​ ​t​o​ ​m​o​r​e​ ​t​a​x​ ​c​r​e​d​i​t​s​ ​t​h​a​n​ ​e​v​e​r​ ​b​e​f​o​r​e​!​ ​I​n​ ​2​0​2​5​,​ ​f​a​m​i​l​i​e​s​ ​m​a​y​ ​r​e​c​e​i​v​e​ ​b​e​t​w​e​e​n​ ​2​k​ ​a​n​d​ ​1​0​k​ ​p​e​r​ ​c​h​i​l​d​ ​i​n​ ​c​r​e​d​i​t​s​ ​w​h​e​n​ ​f​i​l​i​n​g​ ​t​h​e​i​r​ ​t​a​x​e​s​.​ ​I​n​ ​l​e​s​s​ ​t​h​a​n​ ​6​0​ ​s​e​c​o​n​d​s​,​ ​y​o​u​ ​c​a​n​ ​f​i​n​d​ ​o​u​t​ ​h​o​w​ ​m​u​c​h​ ​y​o​u​ ​c​o​u​l​d​ ​b​e​n​e​f​i​t​ ​b​y​ ​a​n​s​w​e​r​i​n​g​ ​t​h​e​s​e​ ​s​i​m​p​l​e​ ​q​u​e​s​t​i​o​n​s​.
+		 * F​a​m​i​l​i​e​s​ ​a​n​d​ ​i​n​d​i​v​i​d​u​a​l​s​ ​i​n​ ​C​o​l​o​r​a​d​o​ ​c​a​n​ ​g​e​t​ ​m​o​n​e​y​ ​b​a​c​k​ ​f​r​o​m​ ​t​a​x​ ​c​r​e​d​i​t​s​.​ ​F​a​m​i​l​i​e​s​ ​w​i​t​h​ ​c​h​i​l​d​r​e​n​ ​c​a​n​ ​r​e​c​e​i​v​e​ ​t​h​o​u​s​a​n​d​s​ ​o​f​ ​d​o​l​l​a​r​s​.​ ​N​o​ ​c​h​i​l​d​r​e​n​?​ ​Y​o​u​ ​m​a​y​ ​s​t​i​l​l​ ​q​u​a​l​i​f​y​.​ ​A​n​s​w​e​r​ ​a​ ​f​e​w​ ​s​i​m​p​l​e​ ​q​u​e​s​t​i​o​n​s​ ​t​o​ ​f​i​n​d​ ​o​u​t​ ​w​h​a​t​ ​y​o​u​ ​c​o​u​l​d​ ​g​e​t​,​ ​i​n​ ​l​e​s​s​ ​t​h​a​n​ ​6​0​ ​s​e​c​o​n​d​s​.
 		 */
 		DESCRIPTION: string
+		/**
+		 * D​i​d​n​'​t​ ​f​i​l​e​ ​i​n​ ​2​0​2​3​,​ ​2​0​2​4​ ​o​r​ ​2​0​2​5​?​ ​Y​o​u​r​ ​r​e​f​u​n​d​ ​m​a​y​ ​s​t​i​l​l​ ​b​e​ ​w​a​i​t​i​n​g​.
+		 */
+		FILING_REMINDER: string
 	}
 	FORM: {
 		/**
@@ -49,7 +53,7 @@ type RootTranslation = {
 			CHILDREN: {
 				ZERO_TO_4: {
 					/**
-					 * H​o​w​ ​m​a​n​y​ ​c​h​i​l​d​r​e​n​ ​u​n​d​e​r​ ​a​g​e​ ​6​ ​d​i​d​ ​y​o​u​ ​h​a​v​e​ ​a​t​ ​t​h​e​ ​e​n​d​ ​o​f​ ​2​0​2​5​?
+					 * H​o​w​ ​m​a​n​y​ ​c​h​i​l​d​r​e​n​ ​u​n​d​e​r​ ​a​g​e​ ​6​ ​d​i​d​ ​y​o​u​ ​h​a​v​e​ ​a​t​ ​t​h​e​ ​e​n​d​ ​o​f​ ​2​0​2​6​?
 					 */
 					QUESTION: string
 					/**
@@ -59,7 +63,17 @@ type RootTranslation = {
 				}
 				FIVE_TO_16: {
 					/**
-					 * H​o​w​ ​m​a​n​y​ ​c​h​i​l​d​r​e​n​ ​b​e​t​w​e​e​n​ ​t​h​e​ ​a​g​e​s​ ​o​f​ ​6​ ​a​n​d​ ​1​6​ ​d​i​d​ ​y​o​u​ ​h​a​v​e​ ​a​t​ ​t​h​e​ ​e​n​d​ ​o​f​ ​2​0​2​5​?
+					 * H​o​w​ ​m​a​n​y​ ​c​h​i​l​d​r​e​n​ ​b​e​t​w​e​e​n​ ​t​h​e​ ​a​g​e​s​ ​o​f​ ​6​ ​a​n​d​ ​1​6​ ​d​i​d​ ​y​o​u​ ​h​a​v​e​ ​a​t​ ​t​h​e​ ​e​n​d​ ​o​f​ ​2​0​2​6​?
+					 */
+					QUESTION: string
+					/**
+					 * N​u​m​b​e​r​ ​o​f​ ​c​h​i​l​d​r​e​n
+					 */
+					LABEL: string
+				}
+				SEVENTEEN_TO_18: {
+					/**
+					 * H​o​w​ ​m​a​n​y​ ​c​h​i​l​d​r​e​n​ ​b​e​t​w​e​e​n​ ​t​h​e​ ​a​g​e​s​ ​o​f​ ​1​7​ ​a​n​d​ ​1​8​ ​d​i​d​ ​y​o​u​ ​h​a​v​e​ ​a​t​ ​t​h​e​ ​e​n​d​ ​o​f​ ​2​0​2​6​?
 					 */
 					QUESTION: string
 					/**
@@ -152,15 +166,15 @@ type RootTranslation = {
 			}
 			CARE_WORKER: {
 				/**
-				 * D​o​ ​y​o​u​ ​r​e​g​u​l​a​r​l​y​ ​c​a​r​e​ ​f​o​r​ ​k​i​d​s​ ​u​n​d​e​r​ ​6​ ​y​e​a​r​s​ ​o​l​d​ ​o​t​h​e​r​ ​t​h​a​n​ ​y​o​u​r​ ​o​w​n​?
+				 * D​o​ ​y​o​u​ ​r​e​g​u​l​a​r​l​y​ ​c​a​r​e​ ​f​o​r​ ​k​i​d​s​ ​a​g​e​ ​5​ ​o​r​ ​y​o​u​n​g​e​r​ ​o​t​h​e​r​ ​t​h​a​n​ ​y​o​u​r​ ​o​w​n​,​ ​o​r​ ​w​o​r​k​ ​f​o​r​ ​a​ ​l​o​n​g​-​t​e​r​m​ ​c​a​r​e​ ​e​m​p​l​o​y​e​r​ ​a​s​ ​a​ ​h​o​m​e​ ​h​e​a​l​t​h​ ​a​i​d​e​ ​o​r​ ​p​e​r​s​o​n​a​l​ ​c​a​r​e​ ​a​i​d​e​?
 				 */
 				QUESTION: string
 				/**
-				 * D​o​e​s​ ​y​o​u​r​ ​s​p​o​u​s​e​ ​r​e​g​u​l​a​r​l​y​ ​c​a​r​e​ ​f​o​r​ ​k​i​d​s​ ​u​n​d​e​r​ ​6​ ​y​e​a​r​s​ ​o​l​d​ ​o​t​h​e​r​ ​t​h​a​n​ ​y​o​u​r​ ​o​w​n​?
+				 * D​o​e​s​ ​y​o​u​r​ ​s​p​o​u​s​e​ ​r​e​g​u​l​a​r​l​y​ ​c​a​r​e​ ​f​o​r​ ​k​i​d​s​ ​a​g​e​ ​5​ ​o​r​ ​y​o​u​n​g​e​r​ ​o​t​h​e​r​ ​t​h​a​n​ ​t​h​e​i​r​ ​o​w​n​,​ ​o​r​ ​w​o​r​k​ ​f​o​r​ ​a​ ​l​o​n​g​-​t​e​r​m​ ​c​a​r​e​ ​e​m​p​l​o​y​e​r​ ​a​s​ ​a​ ​h​o​m​e​ ​h​e​a​l​t​h​ ​a​i​d​e​ ​o​r​ ​p​e​r​s​o​n​a​l​ ​c​a​r​e​ ​a​i​d​e​?
 				 */
 				SPOUSE_QUESTION: string
 				/**
-				 * C​a​r​e​ ​w​o​r​k​e​r​s​ ​i​n​c​l​u​d​e​ ​*​*​f​a​m​i​l​y​,​ ​f​r​i​e​n​d​s​ ​a​n​d​ ​n​e​i​g​h​b​o​r​s​*​*​ ​w​h​o​ ​r​e​g​u​l​a​r​l​y​ ​c​a​r​e​ ​f​o​r​ ​k​i​d​s​ ​u​n​d​e​r​ ​6​ ​y​e​a​r​s​ ​o​l​d​ ​(​a​b​o​u​t​ ​1​4​ ​h​o​u​r​s​ ​p​e​r​ ​w​e​e​k​)​ ​i​n​ ​a​d​d​i​t​i​o​n​ ​t​o​ ​l​i​c​e​n​s​e​d​ ​c​h​i​l​d​c​a​r​e​ ​p​r​o​v​i​d​e​r​s​,​ ​h​o​m​e​ ​h​e​a​l​t​h​ ​a​i​d​e​s​,​ ​p​e​r​s​o​n​a​l​ ​c​a​r​e​ ​a​i​d​e​s​,​ ​a​n​d​ ​n​u​r​s​i​n​g​ ​a​s​s​i​s​t​a​n​t​s​.
+				 * C​a​r​e​ ​w​o​r​k​e​r​s​ ​i​n​c​l​u​d​e​ ​*​*​f​a​m​i​l​y​,​ ​f​r​i​e​n​d​s​ ​a​n​d​ ​n​e​i​g​h​b​o​r​s​*​*​ ​w​h​o​ ​r​e​g​u​l​a​r​l​y​ ​c​a​r​e​ ​f​o​r​ ​k​i​d​s​ ​a​g​e​ ​5​ ​o​r​ ​y​o​u​n​g​e​r​ ​(​a​b​o​u​t​ ​1​4​ ​h​o​u​r​s​ ​p​e​r​ ​w​e​e​k​)​ ​i​n​ ​a​d​d​i​t​i​o​n​ ​t​o​ ​l​i​c​e​n​s​e​d​ ​c​h​i​l​d​c​a​r​e​ ​p​r​o​v​i​d​e​r​s​,​ ​h​o​m​e​ ​h​e​a​l​t​h​ ​a​i​d​e​s​,​ ​p​e​r​s​o​n​a​l​ ​c​a​r​e​ ​a​i​d​e​s​,​ ​a​n​d​ ​n​u​r​s​i​n​g​ ​a​s​s​i​s​t​a​n​t​s​.
 				 */
 				HELP_TEXT: string
 			}
@@ -190,7 +204,7 @@ type RootTranslation = {
 	}
 	RESULTS: {
 		/**
-		 * F​I​L​E​ ​2​0​2​5​ ​T​A​X​E​S​ ​&​ ​R​E​C​E​I​V​E
+		 * F​I​L​E​ ​2​0​2​6​ ​T​A​X​E​S​ ​&​ ​R​E​C​E​I​V​E
 		 */
 		TITLE_START: string
 		/**
@@ -288,6 +302,10 @@ type RootTranslation = {
 			 */
 			ONLINE_DIY: string
 			/**
+			 * F​I​L​E​ ​O​N​L​I​N​E​ ​W​I​T​H​ ​R​E​M​O​T​E​ ​H​E​L​P
+			 */
+			REMOTE_HELP: string
+			/**
 			 * F​I​L​E​ ​I​N​-​P​E​R​S​O​N
 			 */
 			IN_PERSON: string
@@ -302,7 +320,7 @@ type RootTranslation = {
 			 */
 			PAID: string
 			/**
-			 * F​I​L​E​ ​O​N​L​I​N​E​ ​W​I​T​H​ ​S​U​P​P​O​R​T​ ​F​O​R​ ​$​1​6​-​$​6​1
+			 * F​I​L​E​ ​O​N​L​I​N​E​ ​W​I​T​H​ ​S​U​P​P​O​R​T​ ​F​O​R​ ​$​2​5
 			 */
 			FREE_TAX_USA: string
 		}
@@ -433,32 +451,16 @@ type RootTranslation = {
 				 */
 				QUESTION: string
 			}
-			SSN_ITIN: {
-				/**
-				 * D​o​ ​y​o​u​ ​h​a​v​e​ ​a​ ​s​o​c​i​a​l​ ​s​e​c​u​r​i​t​y​ ​n​u​m​b​e​r​ ​o​r​ ​a​r​e​ ​y​o​u​ ​f​i​l​i​n​g​ ​w​i​t​h​ ​a​n​ ​I​n​d​i​v​i​d​u​a​l​ ​T​a​x​p​a​y​e​r​ ​I​d​e​n​t​i​f​i​c​a​t​i​o​n​ ​N​u​m​b​e​r​ ​(​I​T​I​N​)​?
-				 */
-				QUESTION: string
-				OPTIONS: {
-					/**
-					 * S​o​c​i​a​l​ ​S​e​c​u​r​i​t​y​ ​N​u​m​b​e​r​ ​(​S​S​N​)
-					 */
-					SSN: string
-					/**
-					 * I​n​d​i​v​i​d​u​a​l​ ​T​a​x​p​a​y​e​r​ ​I​d​e​n​t​i​f​i​c​a​t​i​o​n​ ​N​u​m​b​e​r​ ​(​I​T​I​N​)
-					 */
-					ITIN: string
-				}
-			}
 			FILING_YEAR: {
 				/**
-				 * A​r​e​ ​y​o​u​ ​f​i​l​i​n​g​ ​o​n​l​y​ ​f​o​r​ ​t​h​e​ ​2​0​2​5​ ​t​a​x​ ​y​e​a​r​ ​o​r​ ​a​r​e​ ​y​o​u​ ​f​i​l​i​n​g​ ​f​o​r​ ​a​ ​d​i​f​f​e​r​e​n​t​ ​y​e​a​r​ ​o​r​ ​m​u​l​t​i​p​l​e​ ​y​e​a​r​s​?
+				 * A​r​e​ ​y​o​u​ ​f​i​l​i​n​g​ ​o​n​l​y​ ​f​o​r​ ​t​h​e​ ​2​0​2​6​ ​t​a​x​ ​y​e​a​r​ ​o​r​ ​a​r​e​ ​y​o​u​ ​f​i​l​i​n​g​ ​f​o​r​ ​a​ ​d​i​f​f​e​r​e​n​t​ ​y​e​a​r​ ​o​r​ ​m​u​l​t​i​p​l​e​ ​y​e​a​r​s​?
 				 */
 				QUESTION: string
 				OPTIONS: {
 					/**
-					 * 2​0​2​5​ ​t​a​x​ ​y​e​a​r​ ​o​n​l​y
+					 * 2​0​2​6​ ​t​a​x​ ​y​e​a​r​ ​o​n​l​y
 					 */
-					ONLY_2025: string
+					ONLY_2026: string
 					/**
 					 * D​i​f​f​e​r​e​n​t​ ​y​e​a​r​ ​o​r​ ​m​u​l​t​i​p​l​e​ ​y​e​a​r​s
 					 */
@@ -503,7 +505,7 @@ type RootTranslation = {
 				 */
 				PRIMARY_BUTTON: string
 				/**
-				 * S​t​i​l​l​ ​w​a​n​t​ ​t​o​ ​s​e​e​ ​i​f​ ​t​h​e​r​e​ ​i​s​ ​c​a​p​a​c​i​t​y​ ​t​o​ ​h​e​l​p​ ​s​u​p​p​o​r​t​ ​y​o​u​ ​w​i​t​h​ ​f​r​e​e​,​ ​i​n​-​p​e​r​s​o​n​ ​f​i​l​i​n​g​ ​s​u​p​p​o​r​t​?​ ​C​l​i​c​k​ ​h​e​r​e
+				 * P​r​e​f​e​r​ ​t​o​ ​f​i​l​e​ ​i​n​ ​p​e​r​s​o​n​?​ ​S​e​e​ ​i​f​ ​f​r​e​e​ ​h​e​l​p​ ​i​s​ ​a​v​a​i​l​a​b​l​e​ ​n​e​a​r​ ​y​o​u​.
 				 */
 				IN_PERSON_LINK: string
 			}
@@ -518,7 +520,7 @@ type RootTranslation = {
 					 */
 					DIY: string
 					/**
-					 * F​I​L​E​ ​O​N​L​I​N​E​ ​W​I​T​H​ ​S​U​P​P​O​R​T​ ​F​O​R​ ​$​1​6​-​$​6​1
+					 * F​I​L​E​ ​O​N​L​I​N​E​ ​W​I​T​H​ ​S​U​P​P​O​R​T​ ​F​O​R​ ​$​2​5
 					 */
 					SUPPORT_25: string
 					/**
@@ -527,7 +529,7 @@ type RootTranslation = {
 					PAID: string
 				}
 				/**
-				 * S​t​i​l​l​ ​w​a​n​t​ ​t​o​ ​s​e​e​ ​i​f​ ​t​h​e​r​e​ ​i​s​ ​c​a​p​a​c​i​t​y​ ​t​o​ ​h​e​l​p​ ​s​u​p​p​o​r​t​ ​y​o​u​ ​w​i​t​h​ ​f​r​e​e​,​ ​i​n​-​p​e​r​s​o​n​ ​f​i​l​i​n​g​ ​s​u​p​p​o​r​t​?​ ​C​l​i​c​k​ ​h​e​r​e
+				 * P​r​e​f​e​r​ ​t​o​ ​f​i​l​e​ ​i​n​ ​p​e​r​s​o​n​?​ ​S​e​e​ ​i​f​ ​f​r​e​e​ ​h​e​l​p​ ​i​s​ ​a​v​a​i​l​a​b​l​e​ ​n​e​a​r​ ​y​o​u​.
 				 */
 				IN_PERSON_LINK: string
 			}
@@ -542,7 +544,7 @@ type RootTranslation = {
 					 */
 					FREE_ONLINE: string
 					/**
-					 * F​I​L​E​ ​O​N​L​I​N​E​ ​W​I​T​H​ ​S​U​P​P​O​R​T​ ​F​O​R​ ​$​1​6​-​$​6​1
+					 * F​I​L​E​ ​O​N​L​I​N​E​ ​W​I​T​H​ ​S​U​P​P​O​R​T​ ​F​O​R​ ​$​2​5
 					 */
 					SUPPORT_25: string
 					/**
@@ -551,7 +553,7 @@ type RootTranslation = {
 					PAID: string
 				}
 				/**
-				 * S​t​i​l​l​ ​w​a​n​t​ ​t​o​ ​s​e​e​ ​i​f​ ​t​h​e​r​e​ ​i​s​ ​c​a​p​a​c​i​t​y​ ​t​o​ ​h​e​l​p​ ​s​u​p​p​o​r​t​ ​y​o​u​ ​w​i​t​h​ ​f​r​e​e​,​ ​i​n​-​p​e​r​s​o​n​ ​f​i​l​i​n​g​ ​s​u​p​p​o​r​t​?​ ​C​l​i​c​k​ ​h​e​r​e
+				 * P​r​e​f​e​r​ ​t​o​ ​f​i​l​e​ ​i​n​ ​p​e​r​s​o​n​?​ ​S​e​e​ ​i​f​ ​f​r​e​e​ ​h​e​l​p​ ​i​s​ ​a​v​a​i​l​a​b​l​e​ ​n​e​a​r​ ​y​o​u​.
 				 */
 				IN_PERSON_LINK: string
 			}
@@ -582,9 +584,13 @@ export type TranslationFunctions = {
 		 */
 		TITLE: () => LocalizedString
 		/**
-		 * Families with children in Colorado now have access to more tax credits than ever before! In 2025, families may receive between 2k and 10k per child in credits when filing their taxes. In less than 60 seconds, you can find out how much you could benefit by answering these simple questions.
+		 * Families and individuals in Colorado can get money back from tax credits. Families with children can receive thousands of dollars. No children? You may still qualify. Answer a few simple questions to find out what you could get, in less than 60 seconds.
 		 */
 		DESCRIPTION: () => LocalizedString
+		/**
+		 * Didn't file in 2023, 2024 or 2025? Your refund may still be waiting.
+		 */
+		FILING_REMINDER: () => LocalizedString
 	}
 	FORM: {
 		/**
@@ -609,7 +615,7 @@ export type TranslationFunctions = {
 			CHILDREN: {
 				ZERO_TO_4: {
 					/**
-					 * How many children under age 6 did you have at the end of 2025?
+					 * How many children under age 6 did you have at the end of 2026?
 					 */
 					QUESTION: () => LocalizedString
 					/**
@@ -619,7 +625,17 @@ export type TranslationFunctions = {
 				}
 				FIVE_TO_16: {
 					/**
-					 * How many children between the ages of 6 and 16 did you have at the end of 2025?
+					 * How many children between the ages of 6 and 16 did you have at the end of 2026?
+					 */
+					QUESTION: () => LocalizedString
+					/**
+					 * Number of children
+					 */
+					LABEL: () => LocalizedString
+				}
+				SEVENTEEN_TO_18: {
+					/**
+					 * How many children between the ages of 17 and 18 did you have at the end of 2026?
 					 */
 					QUESTION: () => LocalizedString
 					/**
@@ -712,15 +728,15 @@ export type TranslationFunctions = {
 			}
 			CARE_WORKER: {
 				/**
-				 * Do you regularly care for kids under 6 years old other than your own?
+				 * Do you regularly care for kids age 5 or younger other than your own, or work for a long-term care employer as a home health aide or personal care aide?
 				 */
 				QUESTION: () => LocalizedString
 				/**
-				 * Does your spouse regularly care for kids under 6 years old other than your own?
+				 * Does your spouse regularly care for kids age 5 or younger other than their own, or work for a long-term care employer as a home health aide or personal care aide?
 				 */
 				SPOUSE_QUESTION: () => LocalizedString
 				/**
-				 * Care workers include **family, friends and neighbors** who regularly care for kids under 6 years old (about 14 hours per week) in addition to licensed childcare providers, home health aides, personal care aides, and nursing assistants.
+				 * Care workers include **family, friends and neighbors** who regularly care for kids age 5 or younger (about 14 hours per week) in addition to licensed childcare providers, home health aides, personal care aides, and nursing assistants.
 				 */
 				HELP_TEXT: () => LocalizedString
 			}
@@ -750,7 +766,7 @@ export type TranslationFunctions = {
 	}
 	RESULTS: {
 		/**
-		 * FILE 2025 TAXES & RECEIVE
+		 * FILE 2026 TAXES & RECEIVE
 		 */
 		TITLE_START: () => LocalizedString
 		/**
@@ -843,6 +859,10 @@ export type TranslationFunctions = {
 			 */
 			ONLINE_DIY: () => LocalizedString
 			/**
+			 * FILE ONLINE WITH REMOTE HELP
+			 */
+			REMOTE_HELP: () => LocalizedString
+			/**
 			 * FILE IN-PERSON
 			 */
 			IN_PERSON: () => LocalizedString
@@ -857,7 +877,7 @@ export type TranslationFunctions = {
 			 */
 			PAID: () => LocalizedString
 			/**
-			 * FILE ONLINE WITH SUPPORT FOR $16-$61
+			 * FILE ONLINE WITH SUPPORT FOR $25
 			 */
 			FREE_TAX_USA: () => LocalizedString
 		}
@@ -988,32 +1008,16 @@ export type TranslationFunctions = {
 				 */
 				QUESTION: () => LocalizedString
 			}
-			SSN_ITIN: {
-				/**
-				 * Do you have a social security number or are you filing with an Individual Taxpayer Identification Number (ITIN)?
-				 */
-				QUESTION: () => LocalizedString
-				OPTIONS: {
-					/**
-					 * Social Security Number (SSN)
-					 */
-					SSN: () => LocalizedString
-					/**
-					 * Individual Taxpayer Identification Number (ITIN)
-					 */
-					ITIN: () => LocalizedString
-				}
-			}
 			FILING_YEAR: {
 				/**
-				 * Are you filing only for the 2025 tax year or are you filing for a different year or multiple years?
+				 * Are you filing only for the 2026 tax year or are you filing for a different year or multiple years?
 				 */
 				QUESTION: () => LocalizedString
 				OPTIONS: {
 					/**
-					 * 2025 tax year only
+					 * 2026 tax year only
 					 */
-					ONLY_2025: () => LocalizedString
+					ONLY_2026: () => LocalizedString
 					/**
 					 * Different year or multiple years
 					 */
@@ -1058,7 +1062,7 @@ export type TranslationFunctions = {
 				 */
 				PRIMARY_BUTTON: () => LocalizedString
 				/**
-				 * Still want to see if there is capacity to help support you with free, in-person filing support? Click here
+				 * Prefer to file in person? See if free help is available near you.
 				 */
 				IN_PERSON_LINK: () => LocalizedString
 			}
@@ -1073,7 +1077,7 @@ export type TranslationFunctions = {
 					 */
 					DIY: () => LocalizedString
 					/**
-					 * FILE ONLINE WITH SUPPORT FOR $16-$61
+					 * FILE ONLINE WITH SUPPORT FOR $25
 					 */
 					SUPPORT_25: () => LocalizedString
 					/**
@@ -1082,7 +1086,7 @@ export type TranslationFunctions = {
 					PAID: () => LocalizedString
 				}
 				/**
-				 * Still want to see if there is capacity to help support you with free, in-person filing support? Click here
+				 * Prefer to file in person? See if free help is available near you.
 				 */
 				IN_PERSON_LINK: () => LocalizedString
 			}
@@ -1097,7 +1101,7 @@ export type TranslationFunctions = {
 					 */
 					FREE_ONLINE: () => LocalizedString
 					/**
-					 * FILE ONLINE WITH SUPPORT FOR $16-$61
+					 * FILE ONLINE WITH SUPPORT FOR $25
 					 */
 					SUPPORT_25: () => LocalizedString
 					/**
@@ -1106,7 +1110,7 @@ export type TranslationFunctions = {
 					PAID: () => LocalizedString
 				}
 				/**
-				 * Still want to see if there is capacity to help support you with free, in-person filing support? Click here
+				 * Prefer to file in person? See if free help is available near you.
 				 */
 				IN_PERSON_LINK: () => LocalizedString
 			}

@@ -6,6 +6,7 @@
 		generateLinks,
 		generateMfbLink,
 		generateSavingsCollaborativeLink,
+		getRemoteHelpLink,
 		type Links
 	} from './whiteLabelData';
 	import { page } from '$app/stores';
@@ -124,6 +125,11 @@
 			<div class="link-container">
 				<a href={links.fileOnline} target="_blank" class="primary-button"
 					>{$t.RESULTS.FILE_FOR_FREE.ONLINE_DIY()}</a
+				>
+			</div>
+			<div class="link-container">
+				<a href={getRemoteHelpLink()} target="_blank" class="primary-button"
+					>{$t.RESULTS.FILE_FOR_FREE.REMOTE_HELP()}</a
 				>
 			</div>
 			<div class="link-container">

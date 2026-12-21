@@ -34,6 +34,7 @@
 <div class="header">
 	<h1 class="primary-heading">{$t.MAIN.TITLE()}</h1>
 	<p>{$t.MAIN.DESCRIPTION()}</p>
+	<p>{$t.MAIN.FILING_REMINDER()}</p>
 </div>
 
 <Form {handleSubmit} />

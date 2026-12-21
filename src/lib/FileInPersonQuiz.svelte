@@ -9,6 +9,7 @@
 	} from './filingEligibility';
 	import {
 		getFileInPersonLink,
+		getIrsSiteLocatorLink,
 		getOnlineWithSupportLink,
 		getDiyFilingLink,
 		getFreeTaxUsaLink,
@@ -21,9 +22,9 @@
 	export let whiteLabel: string;
 	export let onClose: () => void;
 
-	const TOTAL_QUESTIONS = 7;
+	const TOTAL_QUESTIONS = 6;
 
-	let currentQuestion = 1; // 1-7 for questions, 8 for results
+	let currentQuestion = 1; // 1-6 for questions, 7 for results
 	let answers: QuizAnswers = createDefaultAnswers();
 	let outcome: FilingOutcome = 'online_and_other';
 	let direction: 'forward' | 'back' = 'forward';
@@ -63,6 +64,7 @@
 
 	// Link getters
 	$: fileInPersonLink = getFileInPersonLink(whiteLabel);
+	$: irsSiteLocatorLink = getIrsSiteLocatorLink();
 	$: onlineWithSupportLink = getOnlineWithSupportLink();
 	$: diyFilingLink = getDiyFilingLink();
 	$: freeTaxUsaLink = getFreeTaxUsaLink();
@@ -197,29 +199,8 @@
 				</div>
 			{/if}
 
-			<!-- Question 5: SSN/ITIN -->
+			<!-- Question 5: Filing Year -->
 			{#if currentQuestion === 5}
-				<div
-					class="question-container"
-					in:fly={{ x: inX, duration: 300 }}
-					out:fly={{ x: outX, duration: 300 }}
-				>
-					<p class="question">{$t.FILE_IN_PERSON_QUIZ.QUESTIONS.SSN_ITIN.QUESTION()}</p>
-					<div class="radio-group">
-						<label class="radio-option">
-							<input type="radio" name="taxId" bind:group={answers.taxIdType} value="ssn" />
-							<span>{$t.FILE_IN_PERSON_QUIZ.QUESTIONS.SSN_ITIN.OPTIONS.SSN()}</span>
-						</label>
-						<label class="radio-option">
-							<input type="radio" name="taxId" bind:group={answers.taxIdType} value="itin" />
-							<span>{$t.FILE_IN_PERSON_QUIZ.QUESTIONS.SSN_ITIN.OPTIONS.ITIN()}</span>
-						</label>
-					</div>
-				</div>
-			{/if}
-
-			<!-- Question 6: Filing Year -->
-			{#if currentQuestion === 6}
 				<div
 					class="question-container"
 					in:fly={{ x: inX, duration: 300 }}
@@ -228,8 +209,8 @@
 					<p class="question">{$t.FILE_IN_PERSON_QUIZ.QUESTIONS.FILING_YEAR.QUESTION()}</p>
 					<div class="radio-group">
 						<label class="radio-option">
-							<input type="radio" name="filingYear" bind:group={answers.filingYear} value="2025_only" />
-							<span>{$t.FILE_IN_PERSON_QUIZ.QUESTIONS.FILING_YEAR.OPTIONS.ONLY_2025()}</span>
+							<input type="radio" name="filingYear" bind:group={answers.filingYear} value="2026_only" />
+							<span>{$t.FILE_IN_PERSON_QUIZ.QUESTIONS.FILING_YEAR.OPTIONS.ONLY_2026()}</span>
 						</label>
 						<label class="radio-option">
 							<input type="radio" name="filingYear" bind:group={answers.filingYear} value="multiple_years" />
@@ -239,8 +220,8 @@
 				</div>
 			{/if}
 
-			<!-- Question 7: Language Assistance -->
-			{#if currentQuestion === 7}
+			<!-- Question 6: Language Assistance -->
+			{#if currentQuestion === 6}
 				<div
 					class="question-container"
 					in:fly={{ x: inX, duration: 300 }}
@@ -299,7 +280,7 @@
 					</a>
 				</div>
 				<div class="in-person-fallback">
-					<a href={fileInPersonLink} target="_blank" class="text-link">
+					<a href={irsSiteLocatorLink} target="_blank" class="text-link">
 						{$t.FILE_IN_PERSON_QUIZ.OUTCOMES.ONLINE_WITH_SUPPORT.IN_PERSON_LINK()}
 					</a>
 				</div>
@@ -323,7 +304,7 @@
 					</a>
 				</div>
 				<div class="in-person-fallback">
-					<a href={fileInPersonLink} target="_blank" class="text-link">
+					<a href={irsSiteLocatorLink} target="_blank" class="text-link">
 						{$t.FILE_IN_PERSON_QUIZ.OUTCOMES.OPTIMIZED_DIY.IN_PERSON_LINK()}
 					</a>
 				</div>
@@ -348,7 +329,7 @@
 					</a>
 				</div>
 				<div class="in-person-fallback">
-					<a href={fileInPersonLink} target="_blank" class="text-link">
+					<a href={irsSiteLocatorLink} target="_blank" class="text-link">
 						{$t.FILE_IN_PERSON_QUIZ.OUTCOMES.ONLINE_AND_OTHER.IN_PERSON_LINK()}
 					</a>
 				</div>

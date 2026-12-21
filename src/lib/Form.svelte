@@ -18,6 +18,11 @@
 
 	const MAX_HOUSEHOLD_SIZE = 8;
 
+	// Stand-in ages sent to the API for each group of children
+	const AGE_UNDER_6 = 4;
+	const AGE_6_TO_16 = 10;
+	const AGE_17_TO_18 = 17;
+
 	let loading = false;
 	let hasError = false;
 
@@ -28,9 +33,11 @@
 
 	let zeroTo4: number | null = 0;
 	let fiveTo16: number | null = 0;
+	let seventeenTo18: number | null = 0;
 
 	let householdSize = 0;
-	$: householdSize = (zeroTo4 ?? 0) + (fiveTo16 ?? 0) + (isMarried ? 1 : 0) + 1;
+	$: householdSize =
+		(zeroTo4 ?? 0) + (fiveTo16 ?? 0) + (seventeenTo18 ?? 0) + (isMarried ? 1 : 0) + 1;
 
 	let submitted = false;
 
@@ -79,7 +86,11 @@
 		loading = true;
 		hasError = false;
 
-		const childAges = [...Array(zeroTo4 ?? 0).fill(4), ...Array(fiveTo16 ?? 0).fill(10)];
+		const childAges = [
+			...Array(zeroTo4 ?? 0).fill(AGE_UNDER_6),
+			...Array(fiveTo16 ?? 0).fill(AGE_6_TO_16),
+			...Array(seventeenTo18 ?? 0).fill(AGE_17_TO_18)
+		];
 		try {
 			await handleSubmit(
 				isMarried,
@@ -132,6 +143,18 @@
 		/>
 	</div>
 	<div class="colored-section question-container">
+		<p class="question">{$t.FORM.QUESTIONS.CHILDREN.SEVENTEEN_TO_18.QUESTION()}</p>
+		<Input
+			label={$t.FORM.QUESTIONS.CHILDREN.SEVENTEEN_TO_18.LABEL()}
+			bind:value={seventeenTo18}
+			id="seventeen-eighteen"
+			errorMessage={newErrorMessage(submitted).condition(
+				householdSize > MAX_HOUSEHOLD_SIZE,
+				$t.FORM.QUESTIONS.CHILDREN.ERROR()
+			).message}
+		/>
+	</div>
+	<div class="question-container">
 		<YesNo
 			bind:value={hasIncome}
 			label={isMarried
@@ -153,7 +176,7 @@
 			</div>
 		{/if}
 	</div>
-	<div class="question-container">
+	<div class="question-container colored-section">
 		<YesNo
 			bind:value={headIsCareWorker}
 			label={$t.FORM.QUESTIONS.CARE_WORKER.QUESTION()}
@@ -162,7 +185,7 @@
 		<p class="help-text"><Markdown content={$t.FORM.QUESTIONS.CARE_WORKER.HELP_TEXT()} /></p>
 	</div>
 	{#if isMarried}
-		<div class="question-container colored-section">
+		<div class="question-container">
 			<YesNo
 				bind:value={spouseIsCareWorker}
 				label={$t.FORM.QUESTIONS.CARE_WORKER.SPOUSE_QUESTION()}
