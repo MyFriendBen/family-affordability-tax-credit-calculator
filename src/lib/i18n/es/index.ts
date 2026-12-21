@@ -4,7 +4,9 @@ const es = {
 	MAIN: {
 		TITLE: 'CALCULADORA DE CREDITO FISCAL',
 		DESCRIPTION:
-			'¡Las familias con niños en Colorado ahora tienen acceso a más créditos fiscales que nunca! En 2025, las familias pueden recibir entre 2k y 10k por niño en créditos al presentar sus impuestos. En menos de 60 segundos, podrás descubrir cuánto podrías beneficiarte respondiendo estas sencillas preguntas.'
+			'Las familias y personas en Colorado pueden recibir dinero de vuelta con créditos fiscales. Las familias con hijos pueden recibir miles de dólares. ¿No tiene hijos? Aún así podría calificar. Responda unas preguntas sencillas para saber cuánto podría recibir, en menos de 60 segundos.',
+		FILING_REMINDER:
+			'¿No presentó impuestos en 2023, 2024 o 2025? Es posible que su reembolso aún lo esté esperando.'
 	},
 	FORM: {
 		TITLE: 'Cuéntenos sobre su hogar',
@@ -16,11 +18,15 @@ const es = {
 			},
 			CHILDREN: {
 				ZERO_TO_4: {
-					QUESTION: '¿Cuántos hijos menores de 6 años tenías al finalizar el 2025?',
+					QUESTION: '¿Cuántos hijos menores de 6 años tenías al finalizar el 2026?',
 					LABEL: 'Número de niños'
 				},
 				FIVE_TO_16: {
-					QUESTION: '¿Cuántos hijos entre 6 y 16 años tenías al finalizar el 2025?',
+					QUESTION: '¿Cuántos hijos entre 6 y 16 años tenías al finalizar el 2026?',
+					LABEL: 'Número de niños'
+				},
+				SEVENTEEN_TO_18: {
+					QUESTION: '¿Cuántos hijos de 17 o 18 años tenías al finalizar el 2026?',
 					LABEL: 'Número de niños'
 				},
 				ERROR: 'El tamaño máximo del hogar es 8'
@@ -54,11 +60,12 @@ const es = {
 				ADD_INCOME: 'AÑADIR OTRO INGRESO'
 			},
 			CARE_WORKER: {
-				QUESTION: '¿Cuida regularmente a niños menores de 6 años que no son suyos?',
+				QUESTION:
+					'¿Cuida con regularidad a niños de 5 años o menos que no son suyos, o trabaja para un empleador de cuidado a largo plazo como asistente de salud en el hogar o asistente de cuidado personal?',
 				SPOUSE_QUESTION:
-					'¿Su cónyuge cuida regularmente a niños menores de 6 años que no son suyos?',
+					'¿Su cónyuge cuida con regularidad a niños de 5 años o menos que no son suyos, o trabaja para un empleador de cuidado a largo plazo como asistente de salud en el hogar o asistente de cuidado personal?',
 				HELP_TEXT:
-					'Los trabajadores de cuidado incluyen **familiares, amigos y vecinos** que cuidan regularmente a niños menores de 6 años (aproximadamente 14 horas por semana), además de proveedores profesionales de cuidado infantil, asistentes de salud en el hogar, asistentes de cuidado personal y asistentes de enfermería.'
+					'Los trabajadores de cuidado incluyen **familiares, amigos y vecinos** que cuidan regularmente a niños de 5 años o menos (aproximadamente 14 horas por semana), además de proveedores profesionales de cuidado infantil, asistentes de salud en el hogar, asistentes de cuidado personal y asistentes de enfermería.'
 			}
 		},
 		YES_OR_NO_INPUT: {
@@ -70,7 +77,7 @@ const es = {
 		ERROR: 'algo salió mal'
 	},
 	RESULTS: {
-		TITLE_START: 'PRESENTAR IMPUESTOS 2025',
+		TITLE_START: 'PRESENTAR IMPUESTOS 2026',
 		TITLE_MIDDLE: 'Y RECIBA {0:string} EN',
 		TITLE_END: 'CRÉDITOS FISCALES',
 		CREDITS_FOUND_TITLE: '{0:number} Créditos fiscales encontrados:',
@@ -101,12 +108,13 @@ const es = {
 		FILE_FOR_FREE: {
 			TITLE: 'PRESENTAR GRATIS',
 			ONLINE_DIY: 'PRESENTAR EN LÍNEA - HÁGALO USTED MISMO',
+			REMOTE_HELP: 'PRESENTAR EN LÍNEA CON AYUDA REMOTA',
 			IN_PERSON: 'PRESENTAR EN PERSONA'
 		},
 		OTHER_FILING_OPTIONS: {
 			TITLE: 'OTRAS OPCIONES DE PRESENTACIÓN',
 			PAID: 'PREPARADORES PAGADOS',
-			FREE_TAX_USA: 'DECLARAR EN LÍNEA CON APOYO POR $16-$61'
+			FREE_TAX_USA: 'PRESENTAR EN LÍNEA CON APOYO POR $25'
 		},
 		DISCLAIMER:
 			'Según la información de ingresos que proporcionó, esta es la cantidad total de créditos para los que puede ser elegible. El reembolso final que reciba se basará en este número menos cualquier obligación que pueda tener. Los contribuyentes que reciben todo o la mayor parte de sus ingresos de un trabajo con salario W-2 probablemente recibirán casi todo el valor de estos créditos en un reembolso.',
@@ -164,19 +172,11 @@ const es = {
 			W9_1099: {
 				QUESTION: '¿Llenó un formulario W9 para recibir pago y/o recibió un formulario 1099?'
 			},
-			SSN_ITIN: {
-				QUESTION:
-					'¿Tiene un número de Seguro Social o presenta sus impuestos con un Número de Identificación Personal del Contribuyente (ITIN)?',
-				OPTIONS: {
-					SSN: 'Número de Seguro Social (SSN)',
-					ITIN: 'Número de Identificación Personal del Contribuyente (ITIN)'
-				}
-			},
 			FILING_YEAR: {
 				QUESTION:
-					'¿Está presentando solo para el año fiscal 2025 o está presentando para un año diferente o varios años?',
+					'¿Está presentando solo para el año fiscal 2026 o está presentando para un año diferente o varios años?',
 				OPTIONS: {
-					ONLY_2025: 'Solo año fiscal 2025',
+					ONLY_2026: 'Solo año fiscal 2026',
 					MULTIPLE: 'Año diferente o varios años'
 				}
 			},
@@ -196,28 +196,25 @@ const es = {
 			ONLINE_WITH_SUPPORT: {
 				COPY: '¡Buenas noticias! Presentar impuestos en línea puede ser una excelente opción para usted. Presente en línea gratis con la ayuda de un voluntario capacitado del programa VITA, para que pueda presentar con tranquilidad y recibir su reembolso más rápido.',
 				PRIMARY_BUTTON: 'PRESENTAR GRATIS EN LÍNEA CON APOYO',
-				IN_PERSON_LINK:
-					'¿Aún desea ver si hay capacidad para ayudarlo con apoyo gratuito para presentar en persona? Haga clic aquí'
+				IN_PERSON_LINK: '¿Prefiere presentar en persona? Vea si hay ayuda gratuita cerca de usted.'
 			},
 			OPTIMIZED_DIY: {
 				COPY: '¡Buenas noticias! Presentar impuestos en línea puede ser una excelente opción para usted. Presente en línea gratis con este servicio optimizado de hágalo usted mismo y obtenga acceso a su reembolso más rápido, a menudo dentro de los 45 minutos después de presentar. Explore ese servicio a continuación, así como dos opciones más con apoyo.',
 				BUTTONS: {
 					DIY: 'PRESENTACIÓN EN LÍNEA GRATUITA Y OPTIMIZADA',
-					SUPPORT_25: 'PRESENTAR EN LÍNEA CON APOYO POR $16-$61',
+					SUPPORT_25: 'PRESENTAR EN LÍNEA CON APOYO POR $25',
 					PAID: 'OTRAS OPCIONES DE PAGO CON APOYO'
 				},
-				IN_PERSON_LINK:
-					'¿Aún desea ver si hay capacidad para ayudarlo con apoyo gratuito para presentar en persona? Haga clic aquí'
+				IN_PERSON_LINK: '¿Prefiere presentar en persona? Vea si hay ayuda gratuita cerca de usted.'
 			},
 			ONLINE_AND_OTHER: {
 				COPY: '¡Buenas noticias! Presentar impuestos en línea puede ser una excelente opción para usted. Explore estas opciones para presentar en línea, facilitar sus impuestos y recibir su reembolso más rápido.',
 				BUTTONS: {
 					FREE_ONLINE: 'PRESENTAR GRATIS EN LÍNEA',
-					SUPPORT_25: 'PRESENTAR EN LÍNEA CON APOYO POR $16-$61',
+					SUPPORT_25: 'PRESENTAR EN LÍNEA CON APOYO POR $25',
 					PAID: 'OTRAS OPCIONES DE PAGO CON APOYO'
 				},
-				IN_PERSON_LINK:
-					'¿Aún desea ver si hay capacidad para ayudarlo con apoyo gratuito para presentar en persona? Haga clic aquí'
+				IN_PERSON_LINK: '¿Prefiere presentar en persona? Vea si hay ayuda gratuita cerca de usted.'
 			}
 		},
 		SUBMIT_BUTTON: 'VER MIS OPCIONES',

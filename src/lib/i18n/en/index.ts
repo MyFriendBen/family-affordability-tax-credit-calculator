@@ -4,7 +4,8 @@ const en = {
 	MAIN: {
 		TITLE: 'TAX CREDIT CALCULATOR',
 		DESCRIPTION:
-			'Families with children in Colorado now have access to more tax credits than ever before! In 2025, families may receive between 2k and 10k per child in credits when filing their taxes. In less than 60 seconds, you can find out how much you could benefit by answering these simple questions.'
+			'Families and individuals in Colorado can get money back from tax credits. Families with children can receive thousands of dollars. No children? You may still qualify. Answer a few simple questions to find out what you could get, in less than 60 seconds.',
+		FILING_REMINDER: "Didn't file in 2023, 2024 or 2025? Your refund may still be waiting."
 	},
 	FORM: {
 		TITLE: 'Tell Us About Your Household',
@@ -16,12 +17,17 @@ const en = {
 			},
 			CHILDREN: {
 				ZERO_TO_4: {
-					QUESTION: 'How many children under age 6 did you have at the end of 2025?',
+					QUESTION: 'How many children under age 6 did you have at the end of 2026?',
 					LABEL: 'Number of children'
 				},
 				FIVE_TO_16: {
 					QUESTION:
-						'How many children between the ages of 6 and 16 did you have at the end of 2025?',
+						'How many children between the ages of 6 and 16 did you have at the end of 2026?',
+					LABEL: 'Number of children'
+				},
+				SEVENTEEN_TO_18: {
+					QUESTION:
+						'How many children between the ages of 17 and 18 did you have at the end of 2026?',
 					LABEL: 'Number of children'
 				},
 				ERROR: 'The max household size is 8'
@@ -55,11 +61,12 @@ const en = {
 				ADD_INCOME: 'ADD ANOTHER INCOME'
 			},
 			CARE_WORKER: {
-				QUESTION: 'Do you regularly care for kids under 6 years old other than your own?',
+				QUESTION:
+					'Do you regularly care for kids age 5 or younger other than your own, or work for a long-term care employer as a home health aide or personal care aide?',
 				SPOUSE_QUESTION:
-					'Does your spouse regularly care for kids under 6 years old other than your own?',
+					'Does your spouse regularly care for kids age 5 or younger other than their own, or work for a long-term care employer as a home health aide or personal care aide?',
 				HELP_TEXT:
-					'Care workers include **family, friends and neighbors** who regularly care for kids under 6 years old (about 14 hours per week) in addition to licensed childcare providers, home health aides, personal care aides, and nursing assistants.'
+					'Care workers include **family, friends and neighbors** who regularly care for kids age 5 or younger (about 14 hours per week) in addition to licensed childcare providers, home health aides, personal care aides, and nursing assistants.'
 			}
 		},
 		YES_OR_NO_INPUT: {
@@ -71,7 +78,7 @@ const en = {
 		ERROR: 'Something went wrong'
 	},
 	RESULTS: {
-		TITLE_START: 'FILE 2025 TAXES & RECEIVE',
+		TITLE_START: 'FILE 2026 TAXES & RECEIVE',
 		TITLE_MIDDLE: '{0:string}',
 		TITLE_END: '{0:string=""} IN TAX CREDITS',
 		CREDITS_FOUND_TITLE: '{0:number} Tax Credits Found:',
@@ -101,12 +108,13 @@ const en = {
 		FILE_FOR_FREE: {
 			TITLE: 'FILE FOR FREE',
 			ONLINE_DIY: 'FILE ONLINE - DO IT YOURSELF',
+			REMOTE_HELP: 'FILE ONLINE WITH REMOTE HELP',
 			IN_PERSON: 'FILE IN-PERSON'
 		},
 		OTHER_FILING_OPTIONS: {
 			TITLE: 'OTHER FILING OPTIONS',
 			PAID: 'PAID PREPARERS',
-			FREE_TAX_USA: 'FILE ONLINE WITH SUPPORT FOR $16-$61'
+			FREE_TAX_USA: 'FILE ONLINE WITH SUPPORT FOR $25'
 		},
 		DISCLAIMER:
 			'Based on the income information you provided, this is the total amount of credits you may be eligible for. The final refund you receive will be based on this number minus any liabilities you may owe. Filers who receive all or most of their income from a W-2 earning job will likely receive nearly all of the value of these credits in a refund.',
@@ -164,19 +172,11 @@ const en = {
 			W9_1099: {
 				QUESTION: 'Did you fill out a W9 to receive payment and/or did you receive a 1099?'
 			},
-			SSN_ITIN: {
-				QUESTION:
-					'Do you have a social security number or are you filing with an Individual Taxpayer Identification Number (ITIN)?',
-				OPTIONS: {
-					SSN: 'Social Security Number (SSN)',
-					ITIN: 'Individual Taxpayer Identification Number (ITIN)'
-				}
-			},
 			FILING_YEAR: {
 				QUESTION:
-					'Are you filing only for the 2025 tax year or are you filing for a different year or multiple years?',
+					'Are you filing only for the 2026 tax year or are you filing for a different year or multiple years?',
 				OPTIONS: {
-					ONLY_2025: '2025 tax year only',
+					ONLY_2026: '2026 tax year only',
 					MULTIPLE: 'Different year or multiple years'
 				}
 			},
@@ -196,28 +196,25 @@ const en = {
 			ONLINE_WITH_SUPPORT: {
 				COPY: 'Good news! Online tax filing may be a great fit for you. File online for free with help from a trained volunteer with the VITA program, so you can file with peace of mind and get your refund faster.',
 				PRIMARY_BUTTON: 'FILE FOR FREE ONLINE WITH SUPPORT',
-				IN_PERSON_LINK:
-					'Still want to see if there is capacity to help support you with free, in-person filing support? Click here'
+				IN_PERSON_LINK: 'Prefer to file in person? See if free help is available near you.'
 			},
 			OPTIMIZED_DIY: {
 				COPY: 'Good news! Online tax filing may be a great fit for you. File online for free with this optimized, do-it-yourself service and get access to your refund faster — often within 45 minutes after you file. Explore that DIY service below as well as two more supportive options.',
 				BUTTONS: {
 					DIY: 'OPTIMIZED & FREE DIY ONLINE FILING',
-					SUPPORT_25: 'FILE ONLINE WITH SUPPORT FOR $16-$61',
+					SUPPORT_25: 'FILE ONLINE WITH SUPPORT FOR $25',
 					PAID: 'OTHER PAID FILING OPTIONS WITH SUPPORT'
 				},
-				IN_PERSON_LINK:
-					'Still want to see if there is capacity to help support you with free, in-person filing support? Click here'
+				IN_PERSON_LINK: 'Prefer to file in person? See if free help is available near you.'
 			},
 			ONLINE_AND_OTHER: {
 				COPY: 'Good news! Online tax filing may be a great fit for you. Explore these options to file online, make taxes easier, and get your refund faster.',
 				BUTTONS: {
 					FREE_ONLINE: 'FILE FOR FREE ONLINE',
-					SUPPORT_25: 'FILE ONLINE WITH SUPPORT FOR $16-$61',
+					SUPPORT_25: 'FILE ONLINE WITH SUPPORT FOR $25',
 					PAID: 'OTHER PAID FILING OPTIONS WITH SUPPORT'
 				},
-				IN_PERSON_LINK:
-					'Still want to see if there is capacity to help support you with free, in-person filing support? Click here'
+				IN_PERSON_LINK: 'Prefer to file in person? See if free help is available near you.'
 			}
 		},
 		SUBMIT_BUTTON: 'SEE MY OPTIONS',
